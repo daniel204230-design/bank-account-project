@@ -91,10 +91,10 @@ const closeAccount = function (id) {
 
 const showStatistics = function () {
     const activeAccounts = customersList.filter(cust => cust.isActive === true);
-    const totalMoney = customersList.reduce((prev, current) => prev.balance += current.balance);
+    const totalMoney = customersList.reduce((prev, current) => prev += current.balance, 0);
     const highestBalance = customersList.reduce((richest,account) => {
-        return account.balance > richest.balance ? account: richest
-    });
+        return account.balance > richest ? account.balance: richest
+    }, 0);
 
     const statistics = `
 ===== Statistics =====
